@@ -12,7 +12,7 @@ To open C# Doctor, run **C#: Check health with C# Doctor** from the Command Pale
 
 ## Tooling Requirements
 
-For a missing SDK, incompatible `global.json`, explicit SDK override, or missing tooling runtime, choose the [Windows](health-check-installation-windows.md) or [macOS and Linux](health-check-installation-macos-linux.md) installation steps.
+For a missing SDK, incompatible `global.json`, or missing tooling runtime, choose the [Windows](health-check-installation-windows.md) or [macOS and Linux](health-check-installation-macos-linux.md) installation steps.
 
 ## Restore NuGet Packages
 
@@ -80,5 +80,4 @@ Before filing, search [existing C# Dev Kit issues](https://github.com/microsoft/
 - The recovery action you selected and what happened.
 - Your operating system, VS Code version, and C# Dev Kit version.
 - Relevant `global.json` SDK settings, with private paths removed if necessary.
-- Whether `dotnet.projectSdkPath` is configured.
 - The collected C# Dev Kit logs ZIP.

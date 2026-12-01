@@ -19,7 +19,7 @@ C# Doctor checks the .NET SDK used by C# Dev Kit and the runtimes needed by your
 
 Opening C# Doctor, refreshing results, restoring the workspace, and selecting **Recheck** do not install software. Installation begins only after you select an explicit installation action. Windows system installation might also require elevation.
 
-C# Dev Kit does not modify an installation selected through `dotnet.projectSdkPath` or another explicit user-controlled location.
+C# Dev Kit does not modify an installation selected through an explicit user-controlled location.
 
 <a id="install-a-missing-tooling-sdk"></a>
 <a id="resolve-a-globaljson-sdk-conflict"></a>
@@ -43,7 +43,7 @@ C# Dev Kit uses the SDK selected by the .NET CLI for the workspace when it meets
 
 <a id="resolve-an-explicit-sdk-path"></a>
 
-If `dotnet.projectSdkPath` or another explicit .NET path override selects an invalid installation, review the scopes listed by C# Doctor before selecting **Clear .NET path overrides**. This removes the selected overrides, not the referenced .NET installation. Reload the window when requested so C# Dev Kit can evaluate the workspace again using normal .NET CLI selection.
+C# Dev Kit no longer contributes or uses the `dotnet.projectSdkPath` setting. Existing values are left unchanged and ignored. C# Doctor does not offer a fix to clear this setting, and changing it does not cause C# Dev Kit to reload the window. `dotnet.projectRuntimePath` is a separate setting.
 
 When C# Doctor proposes a `global.json` repair, review the preview and apply it only when it matches the repository's intended SDK policy. Recheck afterward to confirm that the workspace selects a compatible SDK.
 

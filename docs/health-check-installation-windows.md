@@ -18,7 +18,7 @@ C# Doctor uses a compatible .NET host selected by the CLI for the workspace. It 
 | What C# Doctor finds | What happens |
 |---|---|
 | C# Doctor can manage the selected installation | The offered repair installs the required components. A system-wide installation can require elevation and is eligible for .NET servicing through Microsoft Update when that servicing is enabled. |
-| A package manager, version manager, explicit path, or other user-controlled installation selects `dotnet` | C# Doctor reports the requirement without silently changing or bypassing that installation. Repair it with its owning tool, select a compatible installation, or clear an invalid explicit path override. |
+| A package manager, version manager, explicit path, or other user-controlled installation selects `dotnet` | C# Doctor reports the requirement without silently changing or bypassing that installation. Repair it with its owning tool or select a compatible installation. |
 
 Visual Studio acquires and services .NET through the Visual Studio Installer. Repairing .NET for C# Dev Kit does not replace Visual Studio servicing.
 
