@@ -41,8 +41,6 @@ For manual recovery, use [Download .NET](https://dotnet.microsoft.com/download),
 
 C# Dev Kit uses the SDK selected by the .NET CLI for the workspace when it meets the workspace and tooling requirements. If the selected SDK is incompatible or unavailable, C# Doctor offers a relevant repair. Do not downgrade the SDK to work around a project or `global.json` requirement that the older SDK cannot satisfy.
 
-C# Dev Kit no longer contributes or uses the `dotnet.projectRuntimePath` setting. Existing values are left unchanged and ignored by C# Dev Kit. C# Doctor does not include these values in diagnostic evidence or offer an action to clear them, and changing the setting does not cause C# Dev Kit to reload the window.
-
 <a id="resolve-an-explicit-sdk-path"></a>
 
 If `dotnet.projectSdkPath` or another explicit SDK path override selects an invalid installation, review the scopes listed by C# Doctor before selecting **Clear .NET path overrides**. This removes the selected overrides, not the referenced .NET installation. Reload the window when requested so C# Dev Kit can evaluate the workspace again using normal .NET CLI selection.
