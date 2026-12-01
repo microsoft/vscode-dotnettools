@@ -13,7 +13,7 @@ Before the first SDK or runtime installation needed in an extension session, C# 
 
 [Review the shared SDK, runtime, and consent rules](health-check-installation.md).
 
-C# Doctor uses a compatible .NET host selected by the CLI for the workspace. It modifies an installation only when it is authorized to manage that installation. If a package manager, version manager, explicit path, or other user-controlled installation selects `dotnet`, repair it with its owning tool, select a compatible installation, or clear an invalid explicit path override.
+C# Doctor uses a compatible .NET host selected by the CLI for the workspace. It modifies an installation only when it is authorized to manage that installation. If a package manager, version manager, explicit path, or other user-controlled installation selects `dotnet`, repair it with its owning tool or select a compatible installation.
 
 ## Repair a missing tooling SDK or runtime
 
