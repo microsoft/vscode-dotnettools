@@ -1279,60 +1279,73 @@
 
 <script>
 (function() {
-  const year = 2026;
-  const monthIndexes = [8, 9, 10, 11];
+  const displayMonths = [
+    { year: 2026, monthIndex: 11 },
+    { year: 2027, monthIndex: 0 },
+    { year: 2027, monthIndex: 1 },
+    { year: 2027, monthIndex: 2 }
+  ];
   const events = new Map();
   const phases = [
-    { start: '2026-09-14', end: '2026-09-16', label: 'Planning', className: 'planning' },
-    { start: '2026-09-17', end: '2026-10-22', label: 'DEV - V11', className: 'dev' },
-    { start: '2026-10-26', end: '2026-11-10', label: 'Endgame', className: 'endgame' },
-    { start: '2026-11-12', end: '2026-12-03', label: 'Dev', className: 'dev' },
-    { start: '2026-12-07', end: '2026-12-15', label: 'Endgame', className: 'endgame' }
+    { start: '2026-12-03', end: '2027-01-20', label: 'Dev', className: 'dev' },
+    { start: '2027-01-21', end: '2027-02-02', label: 'Endgame', className: 'endgame' },
+    { start: '2027-02-04', end: '2027-02-17', label: 'Dev', className: 'dev' },
+    { start: '2027-02-18', end: '2027-03-02', label: 'Endgame', className: 'endgame' },
+    { start: '2027-03-04', end: '2027-03-31', label: 'Dev', className: 'dev' }
   ];
-  const secondaryPhases = [
-    { start: '2026-11-09', end: '2026-11-10', label: 'Planning', className: 'planning' }
-  ];
-  const holidays = [
-    { start: '2026-11-26', end: '2026-11-27', label: 'Thanksgiving', className: 'thanksgiving' }
-  ];
+  const secondaryPhases = [];
+  const holidays = [];
 
   function dateKey(date) {
     return date.toISOString().slice(0, 10);
   }
 
+  function parseIsoDate(isoDate) {
+    const [y, m, d] = isoDate.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+
   function addEvent(date, label, className) {
     const key = dateKey(date);
     const dayEvents = events.get(key) || [];
-    const displayLabel = /release/i.test(label)
+    const displayLabel = /release/i.test(label) || /Code Freeze/i.test(label) || /SNAP$/i.test(label)
       ? `${label} 10AM`
-      : /SNAP$/i.test(label) ? `${label} 4PM` : label;
+      : label;
     dayEvents.push({ label: displayLabel, className });
     events.set(key, dayEvents);
   }
 
-  addEvent(new Date(year, 8, 16), 'V3 Stable Release', 'release');
-  addEvent(new Date(year, 8, 16), 'V11 Pre-release 1', 'prerelease');
-  addEvent(new Date(year, 8, 17), 'C#DK/C# SNAP', 'snapping');
-  addEvent(new Date(year, 9, 22), 'Code Freeze', 'freeze');
-  addEvent(new Date(year, 10, 11), 'V11 Stable Release', 'release');
-  addEvent(new Date(year, 11, 3), 'Code Freeze', 'freeze');
-  addEvent(new Date(year, 11, 16), 'Stable Release', 'release');
+  const milestoneEvents = [
+    { date: '2026-12-02', label: 'Stable Release', className: 'release' },
+    { date: '2026-12-02', label: 'Pre-release 1', className: 'prerelease' },
+    { date: '2026-12-09', label: 'Pre-release 2', className: 'prerelease' },
+    { date: '2026-12-16', label: 'Pre-release 3', className: 'prerelease' },
+    { date: '2027-01-06', label: 'Pre-release 4', className: 'prerelease' },
+    { date: '2027-01-13', label: 'Pre-release 5', className: 'prerelease' },
+    { date: '2027-01-20', label: 'Pre-release 6', className: 'prerelease' },
+    { date: '2027-02-03', label: 'Stable Release', className: 'release' },
+    { date: '2027-02-03', label: 'Pre-release 1', className: 'prerelease' },
+    { date: '2027-02-10', label: 'Pre-release 2', className: 'prerelease' },
+    { date: '2027-02-17', label: 'Pre-release 3', className: 'prerelease' },
+    { date: '2027-03-03', label: 'Stable Release', className: 'release' },
+    { date: '2027-03-03', label: 'Pre-release 1', className: 'prerelease' },
+    { date: '2027-03-10', label: 'Pre-release 2', className: 'prerelease' },
+    { date: '2027-03-17', label: 'Pre-release 3', className: 'prerelease' },
+    { date: '2027-03-24', label: 'Pre-release 4', className: 'prerelease' }
+  ];
 
-  let prereleaseNumber = 2;
-  for (let date = new Date(year, 8, 18); date <= new Date(year, 11, 8); date.setDate(date.getDate() + 1)) {
-    if (date.getDay() === 0) addEvent(date, 'CTI Testing', 'cti');
-    if (date.getDay() === 3) {
-      const startsNewReleaseCycle = dateKey(date) === '2026-11-11';
-      if (startsNewReleaseCycle) prereleaseNumber = 1;
-      const prefix = startsNewReleaseCycle || date > new Date(year, 10, 11) ? '' : 'V11 ';
-      if (!['2026-10-28', '2026-11-04', '2026-11-25'].includes(dateKey(date))) {
-        addEvent(date, `${prefix}Pre-release ${prereleaseNumber++}`, 'prerelease');
-      }
-    }
-    if (date.getDay() === 4 && !['2026-10-29', '2026-11-05', '2026-11-26'].includes(dateKey(date))) {
+  milestoneEvents.forEach(event => addEvent(parseIsoDate(event.date), event.label, event.className));
+
+  function isInEndgame(date) {
+    const key = dateKey(date);
+    return phases.some(phase => phase.className === 'endgame' && key >= phase.start && key <= phase.end);
+  }
+
+  for (let date = new Date(2026, 11, 4); date <= new Date(2027, 2, 26); date.setDate(date.getDate() + 1)) {
+    if (date.getDay() === 5 && !isInEndgame(date)) {
+      addEvent(date, 'Code Freeze', 'freeze');
       addEvent(date, 'C#DK/C# SNAP', 'snapping');
     }
-    if (date.getDay() === 5) addEvent(date, 'CTI Testing', 'cti');
   }
 
   function phaseFor(date) {
@@ -1379,7 +1392,8 @@
     return `<div class="band band-${phase.className} band-secondary ${position}">${label}</div>`;
   }
 
-  function renderMonth(monthIndex) {
+  function renderMonth(monthSpec) {
+    const { year, monthIndex } = monthSpec;
     const firstDay = new Date(year, monthIndex, 1);
     const lastDay = new Date(year, monthIndex + 1, 0);
     const gridStart = new Date(year, monthIndex, 1 - firstDay.getDay());
@@ -1402,7 +1416,7 @@
     }
 
     return `
-      <div class="month-section" id="${monthName.toLowerCase()}">
+      <div class="month-section" id="${year}-${String(monthIndex + 1).padStart(2, '0')}" data-year="${year}" data-month="${monthIndex}">
         <div class="month-heading">${monthName} ${year}</div>
         <div class="cal">
           <div class="cal-header">
@@ -1415,22 +1429,20 @@
 
   document.querySelectorAll('.month-section').forEach(section => section.remove());
   const script = document.currentScript;
-  script.insertAdjacentHTML('beforebegin', monthIndexes.map(renderMonth).join(''));
+  script.insertAdjacentHTML('beforebegin', displayMonths.map(renderMonth).join(''));
   script.insertAdjacentHTML('beforebegin', `
     <div class="legend">
       <div class="legend-item"><span class="legend-swatch sw-release"></span>Release</div>
       <div class="legend-item"><span class="legend-swatch sw-prerelease"></span>Pre-release</div>
       <div class="legend-item"><span class="legend-swatch sw-snapping"></span>C#DK/C# SNAP</div>
-      <div class="legend-item"><span class="legend-swatch sw-cti"></span>CTI Testing</div>
-      <div class="legend-item"><span class="legend-swatch sw-planning"></span>Planning</div>
       <div class="legend-item"><span class="legend-swatch sw-dev"></span>Dev</div>
       <div class="legend-item"><span class="legend-swatch sw-endgame"></span>Endgame</div>
       <div class="legend-item"><span class="legend-swatch sw-freeze"></span>Code Freeze</div>
     </div>`);
 
   const now = new Date();
-  if (now.getFullYear() === year && monthIndexes.includes(now.getMonth())) {
-    const currentSection = document.getElementById(now.toLocaleString('en-US', { month: 'long' }).toLowerCase());
+  const currentSection = document.getElementById(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`);
+  if (currentSection) {
     currentSection.querySelectorAll('.cal-day:not(.outside)').forEach(cell => {
       if (Number(cell.querySelector('.day-number').textContent) === now.getDate()) cell.classList.add('today');
     });

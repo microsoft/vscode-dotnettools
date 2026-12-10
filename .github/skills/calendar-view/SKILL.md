@@ -203,9 +203,7 @@ Tags go inside a `.tags` container within the calendar cell:
 
 ### C# iteration convention
 
-For the C# in VS Code iteration calendar, Code Freeze is a single milestone, not a weekly recurring event. When it shares a date with C#DK/C# SNAP, render Code Freeze immediately above SNAP.
-
-CTI Testing recurs on Sundays and Fridays. C#DK/C# SNAP recurs on Thursdays.
+For the C# in VS Code iteration calendar, Code Freeze and C#DK/C# SNAP recur on Fridays at 10AM, except during Endgame periods when neither event is scheduled. Render Code Freeze immediately above SNAP so the freeze milestone appears first.
 
 When a pre-release coincides with a stable release, reset the pre-release sequence to 1 on that date and increment subsequent pre-releases from there.
 
