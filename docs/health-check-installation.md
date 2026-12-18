@@ -43,7 +43,7 @@ C# Dev Kit uses the SDK selected by the .NET CLI for the workspace when it meets
 
 <a id="resolve-an-explicit-sdk-path"></a>
 
-C# Dev Kit no longer contributes or uses the `dotnet.projectSdkPath` setting. Existing values are left unchanged and ignored. C# Doctor does not offer a fix to clear this setting, and changing it does not cause C# Dev Kit to reload the window. `dotnet.projectRuntimePath` is a separate setting.
+C# Dev Kit no longer contributes or uses the `dotnet.projectSdkPath` setting. Existing values are left unchanged and ignored. C# Doctor does not offer a fix to clear this setting, and changing it does not cause C# Dev Kit to reload the window.
 
 When C# Doctor proposes a `global.json` repair, review the preview and apply it only when it matches the repository's intended SDK policy. Recheck afterward to confirm that the workspace selects a compatible SDK.
 
